@@ -1,0 +1,54 @@
+XIvory Parker
+CSC 330
+In-Class Exercise: Reading and Serving/Sending Files to the Client 
+
+
+Q 1.) You don't need sudo because the current user already has the permissions to run node.
+
+Q 2.) lab.js outputs
+The message “...*before readFile*...” is outputed
+A function that reads the file ./plain.txt, if it works and the text file is read and the text in the file is output, and if it doesn't work, it outputs “err”. Since this is an asynchronous function, it takes time to process, so while this is being executed, the code will run the next line.
+The message “...*after readFile*...” is outputed
+The asynchronous function output is now shown.
+
+Q 3.) It appears before the output because the function fs.readFile is an asynchronous function and takes time to process.
+
+Q 4.) The function toSting(‘utf8’) turns hexadecimal into human readable text
+
+The Output (without utf8) :
+
+<Buffer 46 69 6c 65 20 6e 61 6d 65 3a 20 20 70 6c 61 69 6e 2e 74 78 74 0a 41 75 74 68 6f 72 3a 20 53 61 68 61 72 20 41 6c 20 53 65 65 73 69 0a 0a 54 68 69 73 ... 133 more bytes>
+
+Q 5.) The browser will display the file correctly automatically, plus doing so will turn any file into a string, including an image. (An image converted to a string won't work correctly.)
+
+Q 6.)  You would use code that detects the file type.
+
+
+For Example: 
+
+Const filetype = {
+    '.html': 'text/html',
+    '.js': 'application/javascript',
+    '.jpg': 'image/jpeg',
+    '.png': 'image/png',
+    '.txt': 'text/plain'
+
+    //ecetera
+};
+
+
+Q 7.)
+
+You would have the server check for the URL request. After getting the request, the server will look for the file using “fs.readFile()” and send the file or an error response if the file is not found. What makes the server dynamic is that it will have the logic to process a route or query. 
+
+Using the code mentioned in question 6:
+
+Const filetype = {
+    '.html': 'text/html',
+    '.js': 'application/javascript',
+    '.jpg': 'image/jpeg',
+    '.png': 'image/png',
+    '.txt': 'text/plain'
+
+    //ecetera
+};
